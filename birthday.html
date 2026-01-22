@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>The superstar. The comedy bhai. My sango sango.</title>
+    <style>
+      :root {
+        --primary: #6c5ce7;
+        --secondary: #a29bfe;
+        --dark: #2d3436;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: #fab1a0;
+        color: var(--dark);
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      header {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url("https://www.transparenttextures.com/patterns/cubes.png");
+        background-size: cover;
+        color: white;
+        text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+        text-align: center;
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: clamp(2.8rem, 9vw, 5.5rem);
+        margin: 0.4em 0;
+      }
+
+      header p {
+        font-size: clamp(1.3rem, 5vw, 2rem);
+        margin: 0.8em 0;
+      }
+
+      .scroll-down {
+        margin-top: 2.5rem;
+        font-size: 1.1rem;
+        animation: bounce 2s infinite;
+      }
+
+      .section {
+        padding: 4rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+        justify-content: center;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .section:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .image-box,
+      .text-box {
+        flex: 1 1 320px;
+        min-width: 0;
+      }
+
+      .image-box img {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 8px solid white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        transform: rotate(-2deg);
+        transition: transform 0.4s ease;
+      }
+
+      .image-box img:hover {
+        transform: rotate(0deg) scale(1.04);
+      }
+
+      .text-box {
+        font-size: clamp(1.25rem, 4vw, 1.7rem);
+        text-align: center;
+        padding: 1rem;
+      }
+
+      /* Video section */
+      .video-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .video-container video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .video-overlay h1 {
+        font-size: clamp(3rem, 10vw, 5.5rem);
+        margin: 0;
+      }
+
+      .video-overlay p {
+        font-size: clamp(1.4rem, 5vw, 2.2rem);
+        margin: 1rem 0;
+      }
+
+      .final-wish {
+        background: white;
+        padding: 6rem 1.5rem;
+        text-align: center;
+      }
+
+      .final-wish h2 {
+        font-size: clamp(2.2rem, 7vw, 3.8rem);
+      }
+
+      .final-wish p {
+        font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+        max-width: 700px;
+        margin: 1.5rem auto;
+      }
+
+      .btn {
+        background: var(--primary);
+        color: white;
+        padding: 1rem 2.2rem;
+        font-size: 1.3rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 1.5rem;
+        box-shadow: 0 6px 0 #4834d4;
+        transition: all 0.15s;
+      }
+
+      .btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 3px 0 #4834d4;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-12px);
+        }
+        60% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 768px) {
+        .section {
+          flex-direction: column !important;
+          padding: 3rem 1rem;
+        }
+
+        .image-box img {
+          transform: rotate(0deg);
+          max-height: 420px;
+        }
+
+        .video-overlay {
+          padding: 1.5rem;
+        }
+
+        .btn {
+          padding: 1.1rem 2.5rem;
+          font-size: 1.4rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          min-height: 80vh;
+          padding: 15px;
+        }
+
+        .scroll-down {
+          margin-top: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 style="font-size: 4rem">Happy Birthday, Superstar! 🎂</h1>
+      <p style="font-size: 1.5rem">
+        A tribute to the man who still hasn't <b>mustache / muosh</b> yet.
+      </p>
+      <div class="scroll-down">Scroll down for the "evolution" ↓</div>
+    </header>
+
+    <div class="section">
+      <div class="image-box">
+        <img
+          src="WhatsApp Image 2026-01-22 at 6.09.41 AM.jpeg"
+          alt="Bro 1"
+        />
+      </div>
+      <div class="text-box">
+        <h3>The Cute Menace</h3>
+        <p>When he hears ‘pose’, his brain goes into airplane mode.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="image-box">
+        <img
+          src="WhatsApp Image 2026-01-22 at 6.12.54 AM.jpeg"
+          alt="Bro 2"
+        />
+      </div>
+      <div class="text-box">
+        <h3>The Modeling Years</h3>
+        <p>His style is simple, but it suits him.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="image-box">
+        <img
+          src="WhatsApp Image 2026-01-22 at 6.13.19 AM.jpeg"
+          alt="Bro 3"
+        />
+      </div>
+      <div class="text-box">
+        <h3>Current Status</h3>
+        <p>Some people find jokes. Jokes find him.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="image-box">
+        <img
+          src="WhatsApp Image 2026-01-22 at 6.13.30 AM.jpeg"
+          alt="Bro 3"
+        />
+      </div>
+      <div class="text-box">
+        <h3>🧠 Always Thinking</h3>
+        <p>For him, food is protein and every place is a knowledge class.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="image-box">
+        <img
+          src="WhatsApp Image 2026-01-22 at 6.15.04 AM.jpeg"
+          alt="Bro 3"
+        />
+      </div>
+      <div class="text-box">
+        <h3>✨ Somehow…</h3>
+        <p>
+          Somehow, despite all the weirdness, you turned out to be a pretty cool
+          human. Mostly.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="image-box">
+        <div class="video-container">
+          <video
+            autoplay
+            muted
+            loop
+            id="bg-video"
+          >
+            <source
+              src="WhatsApp Video 2026-01-22 at 6.14.41 AM.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support HTML5 video.
+          </video>
+
+          <div class="video-overlay">
+            <h1 style="font-size: 4rem; margin: 0">
+              HAPPY BIRTHDAY!
+              <hr />
+              Bakra bhai
+            </h1>
+            <p style="font-size: 1.5rem"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-wish">
+      <h2>Okay, jokes aside...</h2>
+      <p style="font-size: 1.2rem">
+        After all the jokes, the weirdness, the random facts, and the
+        questionable style choices, somehow you still manage to be a legend —
+        mostly
+        <br />
+        Have a blast today!
+      </p>
+      <a
+        href="https://wa.me/?text=I%20saw%20the%20website%20you%20are%20the%20best!"
+        class="btn"
+        >Send Me a "Thank You" Gift</a
+      >
+    </div>
+  </body>
+</html>
